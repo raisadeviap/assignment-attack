@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════════════════════════════════
+   LEVANA DESIGN SYSTEM  ·  tokens + components
+   One source of truth for the public website, customer area and admin.
+   Live documentation: /design-system
+   ════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Typeface ─────────────────────────────────────────────────────────
+     Sans for everything (UI, body, numbers). Serif only for headings ≥ 24px. */
+  --font-sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-mono: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, sans-serif; /* no monospace in the UI */
+
+  /* ── Colour: neutrals (warm) ───────────────────────────────────────── */
+  --color-canvas: #f8f4ee;        /* page background */
+  --color-surface: #ffffff;       /* cards, inputs, tables, dialogs */
+  --color-subtle: #f3ede5;        /* quiet fills: table head, hover, chips */
+  --color-line: #e7dfd4;          /* hairline borders, dividers */
+  --color-line-strong: #d3c7b8;   /* input borders, hover borders */
+  --color-ink: #1c1916;           /* primary text */
+  --color-ink-2: #5b514a;         /* secondary text */
+  --color-ink-3: #7a6f66;         /* tertiary text, placeholders, icons (≥ 4.5:1 on white) */
+
+  /* ── Colour: brand (one accent) ────────────────────────────────────── */
+  --color-brand: #800500;         /* primary actions, active state, links */
+  --color-brand-hover: #610400;   /* hover / pressed */
+  --color-brand-soft: #f7ebe8;    /* selected rows, brand tint backgrounds */
+
+  /* ── Colour: status (only for status, never decoration) ────────────── */
+  --color-success: #2e6b4a;
+  --color-success-soft: #eaf4ee;
+  --color-warning: #8a5a0b;
+  --color-warning-soft: #fbf2de;
+  --color-danger: #b42318;
+  --color-danger-soft: #fcedeb;
+  --color-info: #2f5b8c;
+  --color-info-soft: #ebf1f8;
+
+  /* Legacy names kept as aliases so older markup still resolves to tokens */
+  --color-cream: var(--color-canvas);
+  --color-cream-2: var(--color-subtle);
+  --color-sand: var(--color-subtle);
+  --color-blush: var(--color-brand-soft);
+  --color-body: var(--color-ink-2);
+  --color-muted: var(--color-ink-3);
+  --color-brand-dark: var(--color-brand-hover);
+  --color-ok: var(--color-success);
+  --color-ok-bg: var(--color-success-soft);
+  --color-warn: var(--color-warning);
+  --color-warn-bg: var(--color-warning-soft);
+  --color-info-bg: var(--color-info-soft);
+
+  /* ── Type scale (px / line-height) ─────────────────────────────────── */
+  --text-2xs: 0.6875rem;  --text-2xs--line-height: 1rem;      /* 11 — overline, badge, table head */
+  --text-xs: 0.75rem;     --text-xs--line-height: 1.125rem;   /* 12 — caption, helper */
+  --text-sm: 0.875rem;    --text-sm--line-height: 1.375rem;   /* 14 — UI text, table cell */
+  --text-base: 1rem;      --text-base--line-height: 1.625rem; /* 16 — body */
+  --text-lg: 1.125rem;    --text-lg--line-height: 1.75rem;    /* 18 — lead */
+  --text-xl: 1.25rem;     --text-xl--line-height: 1.75rem;    /* 20 — card title */
+  --text-2xl: 1.5rem;     --text-2xl--line-height: 2rem;      /* 24 — section title */
+  --text-3xl: 1.875rem;   --text-3xl--line-height: 2.375rem;  /* 30 — page title */
+  --text-4xl: 2.25rem;    --text-4xl--line-height: 2.75rem;   /* 36 — display */
+  --text-5xl: 3rem;       --text-5xl--line-height: 3.5rem;    /* 48 — hero */
+  --text-6xl: 3.5rem;     --text-6xl--line-height: 4rem;      /* 56 — hero (desktop) */
+
+  --tracking-caps: 0.06em;   /* the only positive letter-spacing: uppercase overlines */
+  --tracking-tight: -0.01em; /* large serif headings */
+
+  /* ── Radius: 3 steps + full ─────────────────────────────────────────── */
+  --radius-xs: 4px;   /* swatches, tiny tags */
+  --radius-sm: 8px;   /* controls: buttons, inputs, selects, chips */
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;  /* cards, panels, images */
+  --radius-2xl: 12px;
+  --radius-3xl: 16px; /* dialogs, drawers, hero media */
+  --radius-card: 12px;
+
+  /* ── Elevation: cards are flat (border only); shadow = floating layer ─ */
+  --shadow-2xs: 0 1px 1px rgb(28 25 22 / 0.03);
+  --shadow-xs: 0 1px 2px rgb(28 25 22 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(28 25 22 / 0.05);
+  --shadow: 0 1px 2px rgb(28 25 22 / 0.05);
+  --shadow-md: 0 8px 24px rgb(28 25 22 / 0.08);   /* menus, popovers, toasts */
+  --shadow-lg: 0 8px 24px rgb(28 25 22 / 0.08);
+  --shadow-xl: 0 20px 48px rgb(28 25 22 / 0.14);  /* dialogs, drawers */
+  --shadow-2xl: 0 20px 48px rgb(28 25 22 / 0.14);
+
+  /* ── Motion ────────────────────────────────────────────────────────── */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.625;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "tnum" 0;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  input,
+  textarea,
+  select {
+    pointer-events: auto;
+    user-select: text;
+    font: inherit;
+  }
+  h1, h2, h3, h4 {
+    color: var(--color-ink);
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+  /* Serif only for page and section titles (h1, h2). Smaller titles (h3+) stay sans. */
+  .levana-public h1, .levana-public h2 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+  }
+  ::selection {
+    background: var(--color-brand-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.levana-public {
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-ink-2);
+}
+
+/* ── Layout ────────────────────────────────────────────────────────────── */
+@utility container-page {
+  @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-12;
+}
+@utility section {
+  @apply py-16 lg:py-24;
+}
+
+/* ── Typography roles ──────────────────────────────────────────────────── */
+@utility label-caps {
+  @apply text-2xs font-medium uppercase tracking-caps text-ink-3;
+}
+@utility eyebrow {
+  @apply text-2xs font-medium uppercase tracking-caps text-brand;
+}
+@utility title-page {
+  @apply font-serif text-3xl font-medium text-ink lg:text-4xl;
+}
+@utility title-section {
+  @apply font-serif text-2xl font-medium text-ink lg:text-3xl;
+}
+@utility title-card {
+  @apply text-base font-semibold text-ink;
+}
+@utility lead {
+  @apply text-base text-ink-2 lg:text-lg;
+}
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Buttons: 3 variants × 3 sizes. Sentence case, never uppercase ─────── */
+@utility btn {
+  @apply inline-flex h-10 items-center justify-center gap-2 rounded-sm px-4 text-sm font-medium whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:opacity-45;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-hover;
+}
+@utility btn-secondary {
+  @apply btn border border-line-strong bg-surface text-ink hover:border-ink-3 hover:bg-subtle;
+}
+@utility btn-outline {
+  @apply btn-secondary;
+}
+@utility btn-soft {
+  @apply btn-secondary;
+}
+@utility btn-taupe {
+  @apply btn-secondary;
+}
+@utility btn-ghost {
+  @apply btn text-ink-2 hover:bg-subtle hover:text-ink;
+}
+@utility btn-danger {
+  @apply btn bg-danger text-white hover:opacity-90;
+}
+@utility btn-sm {
+  @apply h-8 px-3 text-xs;
+}
+@utility btn-lg {
+  @apply h-12 px-6 text-base;
+}
+@utility btn-icon {
+  @apply inline-flex size-10 items-center justify-center rounded-sm text-ink-2 transition-colors hover:bg-subtle hover:text-ink;
+}
+
+/* ── Forms ─────────────────────────────────────────────────────────────── */
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+@utility input {
+  @apply h-11 w-full rounded-sm border border-line-strong bg-surface px-3.5 text-base text-ink outline-none transition-colors placeholder:text-ink-3 hover:border-ink-3 focus:border-brand focus:ring-3 focus:ring-brand/12 sm:text-sm;
+}
+/* multi-line fields: let `rows` decide the height instead of the fixed input height */
+textarea.input { height: auto; padding-block: 0.75rem; line-height: 1.5; }
+
+@utility input-error {
+  @apply border-danger focus:border-danger focus:ring-danger/12;
+}
+@utility field-help {
+  @apply mt-1.5 text-xs text-ink-3;
+}
+@utility field-error {
+  @apply mt-1.5 text-xs text-danger;
+}
+
+/* ── Surfaces ──────────────────────────────────────────────────────────── */
+@utility card {
+  @apply rounded-xl border border-line bg-surface;
+}
+@utility card-flat {
+  @apply card;
+}
+@utility panel {
+  @apply rounded-xl bg-subtle;
+}
+@utility divider {
+  @apply h-px w-full bg-line;
+}
+
+/* ── Badges & chips ────────────────────────────────────────────────────── */
+@utility badge {
+  @apply inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap;
+}
+@utility badge-neutral { @apply badge bg-subtle text-ink-2; }
+@utility badge-brand { @apply badge bg-brand-soft text-brand; }
+@utility badge-success { @apply badge bg-success-soft text-success; }
+@utility badge-warning { @apply badge bg-warning-soft text-warning; }
+@utility badge-danger { @apply badge bg-danger-soft text-danger; }
+@utility badge-info { @apply badge bg-info-soft text-info; }
+@utility pill {
+  @apply badge-brand;
+}
+@utility chip {
+  @apply inline-flex h-8 items-center gap-1.5 rounded-sm border border-line bg-surface px-3 text-sm text-ink-2 transition-colors hover:border-line-strong hover:text-ink;
+}
+
+/* ── Links ─────────────────────────────────────────────────────────────── */
+@utility link {
+  @apply font-medium text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand;
+}
+
+/* ── Tables ────────────────────────────────────────────────────────────── */
+@utility table-base {
+  @apply w-full text-left text-sm;
+}
+
+/* ── Motion ────────────────────────────────────────────────────────────── */
+@keyframes float-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-float-in { animation: float-in 0.3s var(--ease-standard) both; }
+
+
+@keyframes slide-in-right { from { transform: translateX(100%); } to { transform: none; } }
+.animate-drawer { animation: slide-in-right 0.25s var(--ease-standard) both; }
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-toast { animation: toast-in 0.2s var(--ease-standard) both; }
+
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
+
+/* Hero photo arc: soft fade at both edges */
+.hero-strip {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+/* ── Scroll motion (lib/public/useScrollReveal.ts) ─────────────────────────
+   Hidden until revealed; then a CSS animation plays from the side the element
+   came in from. Only `from` keyframes + backwards fill: once finished, the
+   element's own transform/hover styles apply untouched. */
+.reveal-ready [data-reveal]:not(.rv-in) { opacity: 0; }
+.reveal-ready [data-reveal].rv-in {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal="block"].rv-in[data-reveal-from="below"] { animation-name: rv-rise; }
+.reveal-ready [data-reveal="block"].rv-in[data-reveal-from="above"] { animation-name: rv-drop; }
+@keyframes rv-rise { from { opacity: 0; translate: 0 28px; } }
+@keyframes rv-drop { from { opacity: 0; translate: 0 -28px; } }
+
+/* titles: mask reveal (+ the italic part focuses in a beat later) */
+.reveal-ready [data-reveal="title"].rv-in { animation-duration: 0.9s; }
+.reveal-ready [data-reveal="title"].rv-in[data-reveal-from="below"] { animation-name: rv-title-up; }
+.reveal-ready [data-reveal="title"].rv-in[data-reveal-from="above"] { animation-name: rv-title-down; }
+@keyframes rv-title-up {
+  from { clip-path: inset(0 0 100% 0); translate: 0 0.45em; opacity: 0.2; }
+  to { clip-path: inset(-20% -5% -25% -5%); translate: 0 0; opacity: 1; }
+}
+@keyframes rv-title-down {
+  from { clip-path: inset(100% 0 0 0); translate: 0 -0.45em; opacity: 0.2; }
+  to { clip-path: inset(-20% -5% -25% -5%); translate: 0 0; opacity: 1; }
+}
+.reveal-ready [data-reveal="title"].rv-in em {
+  animation: rv-focus 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 0.25s) backwards;
+}
+@keyframes rv-focus { from { opacity: 0; filter: blur(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-in, .animate-drawer, .animate-toast { animation: none; }
+  .reveal-ready [data-reveal], .reveal-ready [data-reveal] em { opacity: 1 !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}
